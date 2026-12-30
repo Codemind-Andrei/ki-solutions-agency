@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automationen (n8n) — KI Solutions Agency</title>
+  <meta name="description" content="End-to-End Prozessautomatisierung mit n8n, APIs und KI-Workflows." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="/index.html" class="logo" aria-label="KI Solutions Agency Startseite">
+        <img src="/assets/logo.png" alt="KI Solutions Agency" class="logo-img">
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a href="/index.html" class="nav-link">Home</a></li>
+          <li class="nav-item-dropdown">
+            <a href="/index.html#services" class="nav-link nav-dropdown-trigger" aria-haspopup="true">
+              Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </a>
+            <div class="dropdown-menu" role="menu">
+              <a href="/services/chatbot.html" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Chatbot &amp; Terminbuchung</span><span class="dropdown-link-sub">24/7 KI-Qualifizierung &amp; Kalender</span></a>
+              <a href="/services/web-design.html" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Web Design</span><span class="dropdown-link-sub">High-Converting Dark UI &amp; Speed</span></a>
+              <a href="/services/automationen.html" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Automationen (n8n)</span><span class="dropdown-link-sub">Nahtlose API- &amp; Prozess-Workflows</span></a>
+              <a href="/services/kundenakquise.html" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Kundenakquise Lösungen (B2B)</span><span class="dropdown-link-sub">Planbare B2B-Lead-Pipelines</span></a>
+              <a href="/services/business-analysis.html" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Business Solution Analysis</span><span class="dropdown-link-sub">Strategie, Audit &amp; KI-Adaption</span></a>
+            </div>
+          </li>
+          <li><a href="/about.html" class="nav-link">About</a></li>
+          <li><a href="/kontakt.html" class="nav-link">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="/kontakt.html" class="btn btn-primary btn-sm">Projekt starten</a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="/index.html" class="mobile-nav-link">Home</a></li>
+        <li>
+          <button type="button" class="mobile-dropdown-toggle" id="mobileServicesToggle" aria-expanded="false" aria-controls="mobileServicesList">
+            <span>Services</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="mobile-dropdown-list" id="mobileServicesList" hidden>
+            <a href="/services/chatbot.html">Chatbot &amp; Terminbuchung</a>
+            <a href="/services/web-design.html">Web Design</a>
+            <a href="/services/automationen.html">Automationen (n8n)</a>
+            <a href="/services/kundenakquise.html">Kundenakquise Lösungen (B2B)</a>
+            <a href="/services/business-analysis.html">Business Solution Analysis</a>
+          </div>
+        </li>
+        <li><a href="/about.html" class="mobile-nav-link">About</a></li>
+        <li><a href="/kontakt.html" class="mobile-nav-link">Kontakt</a></li>
+        <li><a href="/kontakt.html" class="btn btn-primary btn-block">Projekt starten</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero-title">Automationen <span class="text-gradient">(n8n)</span></h1>
+        <p class="page-hero-subtitle">
+          Verbinden Sie CRM, E-Mail, Slack, Rechnungsstellung und KI-Modelle zu vollautomatischen Workflows – DSGVO-konform und zuverlässig.
+        </p>
+      </div>
+    </section>
+
+    <section class="video-section">
+      <div class="container">
+        <div class="video-placeholder" aria-label="Service Video Platzhalter">
+          <div class="video-play-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </div>
+          <span class="video-placeholder-label">Service-Video (16:9 Platzhalter) — Automationen (n8n)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-details-section">
+      <div class="container">
+        <div class="service-details-grid">
+          <article class="service-card">
+            <h2 class="service-title">System-Integration</h2>
+            <p class="service-desc">Wir verknüpfen Ihre bestehenden Tools über Webhooks und APIs, damit Daten nie wieder manuell kopiert werden müssen.</p>
+          </article>
+          <article class="service-card">
+            <h2 class="service-title">KI-gestützte Verarbeitung</h2>
+            <p class="service-desc">Automatische Zusammenfassung von Anfragen, Dokumenten-Extraktion und intelligente Weiterleitung ans richtige Team.</p>
+          </article>
+          <article class="service-card">
+            <h2 class="service-title">Self-Hosted &amp; Sicher</h2>
+            <p class="service-desc">Auf Wunsch auf Ihren eigenen Servern in Deutschland betrieben – volle Kontrolle über alle Unternehmensdaten.</p>
+          </article>
+        </div>
+
+        <div class="cta-banner">
+          <h2>Welche Prozesse kosten Sie aktuell Zeit?</h2>
+          <p>Wir identifizieren Ihre größten Zeitfresser und automatisieren sie Schritt für Schritt.</p>
+          <a href="/kontakt.html" class="btn btn-primary btn-lg">Automations-Check buchen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/index.html" class="logo"><img src="/assets/logo.png" alt="KI Solutions Agency" class="logo-img"></a>
+        <p class="footer-copy">&copy; <span id="currentYear"></span> KI Solutions Agency. Alle Rechte vorbehalten.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/kontakt.html">Impressum</a>
+        <a href="/kontakt.html">Datenschutz</a>
+        <a href="/kontakt.html">Cookie-Einstellungen</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
