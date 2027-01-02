@@ -98,6 +98,22 @@ function buildBodies(fields) {
   return { text, html, serviceLabel };
 }
 
+function toRestAddress(value) {
+  if (!value) return value;
+  if (typeof value === 'string') return value;
+  const address = value.address || value.email;
+  if (!address) return value;
+  return value.name ? { address, name: value.name } : { address };
+}
+
+function summarizeCloudflareErrors(errors) {
+  if (!Array.isArray(errors)) return [];
+  return errors.map((entry) => ({
+    code: entry && entry.code,
+    message: entry && entry.message,
+  }));
+}
+
 async function sendWithBinding(env, message) {
   await env.EMAIL.send(message);
 }
@@ -118,9 +134,9 @@ async function sendWithRestApi(env, message) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        to: message.to,
-        from: message.from,
-        reply_to: message.replyTo,
+        to: toRestAddress(message.to),
+        from: toRestAddress(message.from),
+        reply_to: toRestAddress(message.replyTo),
         subject: message.subject,
         text: message.text,
         html: message.html,
@@ -130,8 +146,12 @@ async function sendWithRestApi(env, message) {
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || payload.success === false) {
-    const detail = payload?.errors?.[0]?.message || `HTTP ${response.status}`;
-    throw new Error(detail);
+    const error = new Error(payload?.errors?.[0]?.message || `HTTP ${response.status}`);
+    error.cloudflare = {
+      status: response.status,
+      errors: summarizeCloudflareErrors(payload?.errors),
+    };
+    throw error;
   }
 }
 
@@ -209,7 +229,12 @@ export async function onRequestPost(context) {
       await sendWithRestApi(env, outbound);
     }
   } catch (error) {
-    console.error('contact form send failed', error);
+    console.error('contact form send failed', {
+      status: error?.cloudflare?.status || null,
+      errors: error?.cloudflare?.errors || [],
+      code: error?.code || null,
+      message: error?.message || String(error),
+    });
     return json({
       success: false,
       error: 'Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an info@ki-solutions.agency.',
