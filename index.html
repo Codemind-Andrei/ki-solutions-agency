@@ -9,12 +9,7 @@
     content="KI Solutions Agency entwickelt performante Webseiten, n8n-Automationen, KI-Chatbots mit Terminbuchung und B2B-Kundenakquise-Systeme. DSGVO-konform aus Deutschland." />
   <meta name="theme-color" content="#0A0A0A" />
 
-  <!-- Fonts: Clash Display (Fontshare) & Inter (Google Fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -362,9 +357,9 @@
 
           <div class="contact-details">
             <div class="contact-detail-item">
-              <span class="contact-detail-label">E-Mail (Platzhalter)</span>
-              <a href="mailto:kontakt@ki-solutions-agency.de"
-                class="contact-detail-value">kontakt@ki-solutions-agency.de</a>
+              <span class="contact-detail-label">E-Mail</span>
+              <a href="mailto:info@ki-solutions.agency"
+                class="contact-detail-value">info@ki-solutions.agency</a>
             </div>
             <div class="contact-detail-item">
               <span class="contact-detail-label">Standort</span>
@@ -374,7 +369,11 @@
         </div>
 
         <div class="contact-form-wrapper reveal">
-          <form id="contactForm" class="contact-form" novalidate>
+          <form id="contactForm" class="contact-form" action="/api/contact" method="post" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Name <span class="required">*</span></label>
@@ -415,8 +414,7 @@
             <div class="form-consent">
               <input type="checkbox" id="privacyConsent" name="privacyConsent" required />
               <label for="privacyConsent">
-                Ich habe die <button type="button" class="link-btn"
-                  data-modal="privacyModal">Datenschutzerklärung</button> zur Kenntnis genommen und stimme zu, dass
+                Ich habe die <a href="/datenschutz.html">Datenschutzerklärung</a> zur Kenntnis genommen und stimme zu, dass
                 meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. <span class="required">*</span>
               </label>
             </div>
@@ -464,103 +462,19 @@
         <div class="footer-col">
           <h4 class="footer-heading">Rechtliches</h4>
           <ul class="footer-links">
-            <li><button type="button" class="footer-link-btn" data-modal="imprintModal">Impressum</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="privacyModal">Datenschutz</button></li>
-            <li><button type="button" class="footer-link-btn" data-modal="cookieModal">Cookie-Einstellungen</button>
-            </li>
+            <li><a href="/impressum.html">Impressum</a></li>
+            <li><a href="/datenschutz.html">Datenschutz</a></li>
+            <li><a href="/datenschutz.html#cookies">Cookie-Einstellungen</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>&copy; <span id="currentYear">2026</span> KI Solutions Agency. Alle Rechte vorbehalten.</p>
-        <p class="footer-legal-note">DSGVO-konforme Struktur &bull; Rechtstexte als Platzhalter</p>
+        <p class="footer-legal-note">Keine Tracking-Cookies &bull; Rechtstexte siehe Impressum und Datenschutz</p>
       </div>
     </div>
   </footer>
-
-  <!-- DSGVO Legal Modals (Platzhalter) -->
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <!-- Impressum Modal -->
-    <div class="modal" id="imprintModal" role="dialog" aria-modal="true" aria-labelledby="imprintTitle" hidden>
-      <div class="modal-header">
-        <h3 id="imprintTitle">Impressum</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>Angaben gemäß § 5 DDG (Platzhalter):</strong></p>
-        <p>
-          KI Solutions Agency<br />
-          Inhaber: [Vorname Nachname]<br />
-          Musterstraße 12<br />
-          10115 Berlin, Deutschland
-        </p>
-        <p>
-          <strong>Kontakt:</strong><br />
-          Telefon: +49 (0) 30 12345678<br />
-          E-Mail: kontakt@ki-solutions-agency.de
-        </p>
-        <p>
-          <strong>Umsatzsteuer-ID:</strong><br />
-          Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE [Platzhalter]
-        </p>
-        <p class="muted-note">Hinweis: Dies ist ein Platzhaltertext. Bitte ersetzen Sie diese Angaben vor dem Live-Gang
-          durch Ihre vollständigen rechtlichen Daten.</p>
-      </div>
-    </div>
-
-    <!-- Datenschutz Modal -->
-    <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
-      <div class="modal-header">
-        <h3 id="privacyTitle">Datenschutzerklärung (Platzhalter)</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>1. Datenschutz auf einen Blick</strong></p>
-        <p>
-          Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten ausschließlich
-          auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TDDDG).
-        </p>
-        <p><strong>2. Kontaktformular</strong></p>
-        <p>
-          Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Anfrageformular
-          inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von
-          Anschlussfragen bei uns gespeichert.
-        </p>
-        <p><strong>3. Ihre Rechte</strong></p>
-        <p>
-          Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung,
-          Datenübertragbarkeit, Widerruf und Widerspruch zu.
-        </p>
-        <p class="muted-note">Hinweis: Dies ist ein Platzhaltertext. Bitte binden Sie vor Veröffentlichung eine
-          vollständig geprüfte Datenschutzerklärung ein.</p>
-      </div>
-    </div>
-
-    <!-- Cookie-Einstellungen Modal -->
-    <div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieTitle" hidden>
-      <div class="modal-header">
-        <h3 id="cookieTitle">Cookie-Einstellungen (Platzhalter)</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p>
-          Diese Website verwendet aktuell keine Tracking- oder Marketing-Cookies. Es werden ausschließlich technisch
-          notwendige Funktionen bereitgestellt.
-        </p>
-        <div class="cookie-option">
-          <div>
-            <strong>Technisch notwendige Cookies</strong>
-            <p class="muted-note">Erforderlich für grundlegende Seitenfunktionen.</p>
-          </div>
-          <span class="badge-active">Immer aktiv</span>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-primary btn-sm modal-confirm">Einstellungen speichern</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>

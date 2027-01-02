@@ -24,6 +24,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const mobileServicesToggle = document.getElementById('mobileServicesToggle');
+  const mobileServicesList = document.getElementById('mobileServicesList');
+  if (mobileServicesToggle && mobileServicesList) {
+    mobileServicesToggle.addEventListener('click', () => {
+      const isExpanded = mobileServicesToggle.getAttribute('aria-expanded') === 'true';
+      mobileServicesToggle.setAttribute('aria-expanded', String(!isExpanded));
+      mobileServicesList.hidden = isExpanded;
+    });
+  }
+
   // 3. Scroll Reveal Observer
   const revealElements = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -44,80 +54,82 @@ document.addEventListener('DOMContentLoaded', () => {
     revealElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Contact Form Frontend Validation & Feedback
+  // 4. Contact Form: validate, POST to /api/contact, show success only after delivery
   const contactForm = document.getElementById('contactForm');
   const formFeedback = document.getElementById('formFeedback');
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.setAttribute('action', '/api/contact');
+    contactForm.setAttribute('method', 'post');
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       formFeedback.hidden = true;
       formFeedback.className = 'form-feedback';
 
       const name = contactForm.name.value.trim();
       const email = contactForm.email.value.trim();
-      const phone = contactForm.phone ? contactForm.phone.value.trim() : '';
+      const phoneField = contactForm.phone;
+      const phone = phoneField ? phoneField.value.trim() : '';
+      const phoneRequired = Boolean(phoneField && phoneField.required);
       const service = contactForm.service.value;
       const message = contactForm.message.value.trim();
       const consent = contactForm.privacyConsent.checked;
+      const honeypot = contactForm.website ? contactForm.website.value.trim() : '';
 
       const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
       const phoneRegex = /^\+?[0-9\s\-()]{7,20}$/;
 
-      if (!name || !emailRegex.test(email) || (contactForm.phone && !phoneRegex.test(phone)) || !service || !message || !consent) {
-        formFeedback.textContent =
-          'Bitte prüfen Sie Ihre Eingaben (gültige E-Mail-Adresse und Telefonnummer erforderlich) und bestätigen Sie den Datenschutzhinweis.';
+      const phoneInvalid = phoneRequired ? !phoneRegex.test(phone) : Boolean(phone) && !phoneRegex.test(phone);
+
+      if (!name || !emailRegex.test(email) || phoneInvalid || !service || !message || !consent) {
+        formFeedback.textContent = phoneRequired
+          ? 'Bitte prüfen Sie Ihre Eingaben (gültige E-Mail-Adresse und Telefonnummer erforderlich) und bestätigen Sie den Datenschutzhinweis.'
+          : 'Bitte prüfen Sie Ihre Eingaben (gültige E-Mail-Adresse erforderlich) und bestätigen Sie den Datenschutzhinweis.';
         formFeedback.classList.add('error');
         formFeedback.hidden = false;
         return;
       }
 
-      // Frontend-only success state (ready for n8n webhook / backend integration)
-      formFeedback.textContent =
-        'Vielen Dank für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen.';
-      formFeedback.classList.add('success');
-      formFeedback.hidden = false;
-      contactForm.reset();
-    });
-  }
+      const submitBtn = contactForm.querySelector('[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
 
-  // 5. DSGVO Legal Modals
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  const modalTriggers = document.querySelectorAll('[data-modal]');
-  const allModals = document.querySelectorAll('.modal');
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            phoneRequired,
+            service,
+            message,
+            privacyConsent: consent,
+            website: honeypot,
+          }),
+        });
 
-  const closeAllModals = () => {
-    if (modalBackdrop) modalBackdrop.hidden = true;
-    allModals.forEach((m) => (m.hidden = true));
-  };
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || !payload.success) {
+          throw new Error(payload.error || 'send_failed');
+        }
 
-  modalTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const targetId = trigger.getAttribute('data-modal');
-      const targetModal = document.getElementById(targetId);
-      if (targetModal && modalBackdrop) {
-        allModals.forEach((m) => (m.hidden = true));
-        modalBackdrop.hidden = false;
-        targetModal.hidden = false;
+        formFeedback.textContent =
+          'Vielen Dank für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen.';
+        formFeedback.classList.add('success');
+        formFeedback.hidden = false;
+        contactForm.reset();
+      } catch (error) {
+        formFeedback.textContent =
+          (error && error.message && error.message !== 'send_failed' && error.message !== 'Failed to fetch')
+            ? error.message
+            : 'Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an info@ki-solutions.agency.';
+        formFeedback.classList.add('error');
+        formFeedback.hidden = false;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
-  });
-
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) {
-        closeAllModals();
-      }
-    });
   }
-
-  document.querySelectorAll('.modal-close, .modal-confirm').forEach((btn) => {
-    btn.addEventListener('click', closeAllModals);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeAllModals();
-    }
-  });
 });
