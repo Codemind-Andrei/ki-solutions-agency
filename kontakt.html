@@ -7,10 +7,7 @@
   <title>Kontakt — KI Solutions Agency</title>
   <meta name="description" content="Kontaktieren Sie die KI Solutions Agency für Ihr Web-, Automations- oder KI-Projekt." />
   <meta name="theme-color" content="#0A0A0A" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 
@@ -88,7 +85,11 @@
 
     <section class="service-details-section">
       <div class="container" style="max-width: 720px;">
-        <form id="contactForm" class="contact-form" novalidate>
+        <form id="contactForm" class="contact-form" action="/api/contact" method="post" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="form-group">
             <label for="name">Name *</label>
             <input type="text" id="name" name="name" placeholder="Ihr vollständiger Name" required />
@@ -118,7 +119,7 @@
           </div>
           <div class="form-group form-checkbox">
             <input type="checkbox" id="privacyConsent" name="privacyConsent" required />
-            <label for="privacyConsent">Ich stimme der Verarbeitung meiner Daten gemäß der Datenschutzerklärung zu. *</label>
+            <label for="privacyConsent">Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz.html">Datenschutzerklärung</a> zu. *</label>
           </div>
           <button type="submit" class="btn btn-primary btn-lg btn-block">Anfrage absenden</button>
           <div id="formFeedback" class="form-feedback" hidden></div>
@@ -134,9 +135,9 @@
         <p class="footer-copy">&copy; <span id="currentYear"></span> KI Solutions Agency. Alle Rechte vorbehalten.</p>
       </div>
       <div class="footer-links">
-        <a href="/kontakt.html">Impressum</a>
-        <a href="/kontakt.html">Datenschutz</a>
-        <a href="/kontakt.html">Cookie-Einstellungen</a>
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+        <a href="/datenschutz.html#cookies">Cookie-Einstellungen</a>
       </div>
     </div>
   </footer>
